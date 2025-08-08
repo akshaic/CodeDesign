@@ -1,0 +1,224 @@
+/* styles/ExportPopup.module.css */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #4d4d4d;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.popup {
+  width: 480px;
+  background-color: #292929;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.header {
+  padding: 24px 24px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.headerContent h2 {
+  margin: 0;
+  color: #f3f3f3;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.headerContent p {
+  margin: 4px 0 0;
+  color: #A0A0A0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.closeButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  background-color: transparent;
+  font-family: inherit;
+  color: #A0A0A0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.tabs {
+  display: flex;
+  padding: 3px;
+  margin: 0;
+  background-color: #333333;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabButton {
+  flex: 1;
+  background-color: transparent;
+  color: #f3f3f3;
+  border: none;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+.activeTab {
+  background-color: #1E1E1E;
+}
+
+.contentWrapper {
+  background-color: #1E1E1E;
+  margin: 0 24px;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.content {
+  width: 100%;
+}
+
+.exportTypeContainer {
+  display: flex;
+  align-items: center;
+  background-color: #1E1E1E;
+  border-radius: 8px;
+  padding: 16px 0px;
+  margin-bottom: 0px;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 8px;
+}
+
+.exportTypeText {
+  flex: 1;
+  color: #f3f3f3;
+  font-size: 14px;
+  font-weight: 400;
+  display: flex;
+  align-items: center;
+ 
+}
+
+.exportFormat {
+  color: #f3f3f3;
+  font-size: 12px;
+  padding: 5px 11px;
+  background-color: #333333;
+  border-radius: 16px;
+}
+
+.optionsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.checkboxOption {
+  display: flex;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.checkbox {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  margin-right: 12px;
+}
+
+.checkbox input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+  height: 0;
+  width: 0;
+}
+
+.checkmark {
+  color: #333333;
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 18px;
+  width: 18px;
+  background-color: #1E1E1E;
+  border: 1px solid #444;
+  border-radius: 4px;
+  /* Add a transition for a smoother effect */
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* --- MODIFIED RULE --- */
+.checkbox input:checked ~ .checkmark {
+  background-color: #6366F1;
+  border-color: #6366F1;
+
+  /* Use the SVG from the /public folder as a background */
+  background-image: url("/tick.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 12px 12px; /* Controls the size of your SVG icon */
+}
+
+
+.checkboxLabel span {
+  color: #A0A0A0;
+  font-size: 14px;
+}
+
+.buttonContainer {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 26px;
+}
+
+.downloadButton {
+  background: linear-gradient(to bottom, #474747, #343434);
+  color: #f3f3f3;
+  border-radius: 5px;
+  padding: 10px 21px;
+  font-size: 14px;
+  font-family: var(--font-nunito-sans), sans-serif;
+  font-weight: 500;
+  font-style: semibold;
+  cursor: pointer;
+  transition: background 0.2s;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  border: none;
+  outline: none;
+}
+.downloadButton:hover {
+  background: linear-gradient(to bottom, #444444, #333333);
+}
